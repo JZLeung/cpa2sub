@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CPA ↔ Sub2API 账号转换工具</title>
+    <meta name="description" content="cliProxyAPI 与 sub2api 账号文件双向转换工具 - 纯前端，无需服务器" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header class="app-header">
+        <h1>CPA ↔ Sub2API 转换</h1>
+        <p>cliProxyAPI 与 sub2api 账号文件双向转换</p>
+        <span class="badge">纯前端 · 文件不上传服务器</span>
+      </header>
+
+      <!-- Upload Zone -->
+      <div class="card">
+        <div class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          上传文件
+        </div>
+        <div id="upload-zone" class="upload-zone">
+          <div class="upload-zone-icon">📂</div>
+          <div class="upload-zone-text">
+            <strong>点击选择文件</strong> 或拖拽文件到此处
+          </div>
+          <div class="upload-zone-hint">
+            支持 cliProxyAPI JSON 文件（可多选）或 sub2api JSON 文件
+          </div>
+          <div id="file-list" class="file-list"></div>
+        </div>
+        <input type="file" id="file-input" accept=".json" multiple />
+        <div class="actions">
+          <button class="btn btn-ghost" id="clear-btn">清空</button>
+        </div>
+      </div>
+
+      <!-- Detection Result -->
+      <div id="detection-card" class="card hidden">
+        <div class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          格式检测
+        </div>
+        <span id="detection-badge" class="detection-badge"></span>
+        <p id="detection-desc" class="detection-desc"></p>
+      </div>
+
+      <!-- Options (CPA → Sub2API) -->
+      <div id="options-section" class="card hidden">
+        <div class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 15V3m0 12l-4-4m4 4l4-4M2 17l.621 2.485A2 2 0 004.561 21h14.878a2 2 0 001.94-1.515L22 17"/>
+          </svg>
+          转换选项
+        </div>
+        <div class="options-grid">
+          <div class="option-field">
+            <label for="platform">平台</label>
+            <select id="platform">
+              <option value="openai">OpenAI</option>
+              <option value="azure">Azure</option>
+            </select>
+          </div>
+          <div class="option-field">
+            <label for="account-type">账户类型</label>
+            <select id="account-type">
+              <option value="oauth">OAuth</option>
+              <option value="apikey">API Key</option>
+            </select>
+          </div>
+          <div class="option-field">
+            <label for="concurrency">并发数</label>
+            <input id="concurrency" type="number" value="3" min="1" max="999" />
+          </div>
+          <div class="option-field">
+            <label for="priority">优先级</label>
+            <input id="priority" type="number" value="50" min="0" max="999" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Convert Action -->
+      <div id="convert-section" class="card hidden">
+        <div id="convert-direction" class="convert-direction">
+          <span class="format-tag">检测格式</span>
+          <span class="arrow">→</span>
+          <span class="direction-text">目标格式</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="convert-btn">开始转换</button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div id="result-card" class="card hidden">
+        <div class="card-title">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          转换结果
+        </div>
+        <div id="stats"></div>
+        <div id="download-section">
+          <div style="font-size:0.9rem;font-weight:500;margin-bottom:10px;">下载文件</div>
+          <div id="download-list" class="download-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
